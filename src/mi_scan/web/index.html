@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0000A0">
+  <meta name="application-name" content="MI-Scan">
+  <title>MI-Scan · Service principal to managed identity migration</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/api/theme.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" id="print-css" media="print">
+  <script src="/static/charts.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="MI-Scan home">
+        <span class="brand-logo"><img src="/api/logo" alt="Mars"></span>
+        <span class="brand-name">MI-Scan</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-sub">Service principal to managed identity migration</span>
+      </a>
+      <nav class="topnav" id="topnav" aria-label="Sections"></nav>
+      <div class="topbar-right" id="topbar-right"></div>
+    </div>
+  </header>
+  <main id="app" tabindex="-1">
+    <div class="splash" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <div>Loading MI-Scan…</div>
+    </div>
+  </main>
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+services:
+  mi-scan:
+    build: .
+    image: mi-scan:0.1.0
+    ports:
+      - "8080:8080"
+    environment:
+      # Microsoft sign-in in the browser (an app registration; see the README). DDF-Scan's DDF_AZURE_* names work too.
+      MI_AZURE_CLIENT_ID: ${MI_AZURE_CLIENT_ID:-}
+      MI_AZURE_TENANT_ID: ${MI_AZURE_TENANT_ID:-organizations}
+      MI_AZURE_REDIRECT_URI: ${MI_AZURE_REDIRECT_URI:-http://localhost:8080/}
+      # Organizations offered in the browser (empty = the ones the signed-in user belongs to).
+      MI_AZURE_ORGS: ${MI_AZURE_ORGS:-}
+      # Hosts that may be scanned. Add your Azure DevOps Server host for on-premises repositories.
+      MI_ALLOWED_HOSTS: ${MI_ALLOWED_HOSTS:-dev.azure.com,*.visualstudio.com}
+      # Optional "user:password" to put the UI and API behind HTTP Basic authentication.
+      MI_BASIC_AUTH: ${MI_BASIC_AUTH:-}
+      # Repositories scanned at the same time.
+      MI_WORKERS: ${MI_WORKERS:-3}
+      # Your own effort rules (mount the file, then point at it), e.g. /config/effort.yaml.
+      MI_EFFORT_CONFIG: ${MI_EFFORT_CONFIG:-}
+      # The fictitious demo organization "acme-demo" (1 = offered in the browser).
+      MI_DEMO: ${MI_DEMO:-0}
+      # "Local folder" scanning: off unless 1. Keep it inside the read-only mount below.
+      MI_ALLOW_LOCAL: ${MI_ALLOW_LOCAL:-0}
+      MI_LOCAL_ROOTS: ${MI_LOCAL_ROOTS:-/scan}
+    volumes:
+      - mi-data:/data
+      # Folders to scan with "Local folder" (enter /scan/<folder> in the UI):
+      # - ./code:/scan:ro
+      # Your effort rules:
+      # - ./effort.yaml:/config/effort.yaml:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  mi-data:

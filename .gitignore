@@ -1,0 +1,8 @@
+.venv/
+.mi_data/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+.env
+/MI-Migration-Scan_*.xlsx
